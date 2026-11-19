@@ -1,0 +1,5 @@
+.strip{grid-row:2;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;background:#fff}
+.strip button{width:28px;height:28px;display:grid;place-items:center;border-radius:3px;color:var(--ink-2)}
+.strip button:hover{background:var(--hover)}
+.strip button:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
+.strip .on,.strip .on:hover{background:var(--ink);color:#fff}
