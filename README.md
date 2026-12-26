@@ -15,3 +15,5 @@ Pick a heading font and get body pairings. Every change shows up on a real artic
 - Copy CSS for exactly the families and weights in use.
 
 Next.js, React, and CSS Modules. No UI libraries.
+
+Live: [font-playground-iota.vercel.app](https://font-playground-iota.vercel.app/)
