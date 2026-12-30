@@ -1,0 +1,20 @@
+package.json
+  h_fb0c6fe8414d81 9-10
+test/fonts.test.mjs
+  h_fb0c6fe8414d81 1-138
+test/hooks.mjs
+  h_fb0c6fe8414d81 1-38
+test/register.mjs
+  h_fb0c6fe8414d81 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b14c7afe8f8b6dfd2963e3cddc6eedbcf850cb9c",
+  "prompts": {},
+  "humans": {
+    "h_fb0c6fe8414d81": {
+      "author": "septianwidar <septian@hypefast.id>"
+    }
+  }
+}
