@@ -30,13 +30,15 @@ export function weightsInUse(levels: Level[]): Map<string, number[]> {
 }
 
 /**
- * One css2 `family=` parameter. Single-weight fonts (or a lone 400) are requested
- * without an axis, because css2 rejects a wght range the font doesn't have.
+ * One css2 `family=` parameter. A lone 400 is requested without an axis, because
+ * css2 defaults to 400. Other weights need `wght@…`: omitting the axis 400s for
+ * families that do not ship Regular, including single-weight faces such as Buda.
  */
 export function familyParam(family: string, weights: number[]): string {
   const name = family.replace(/ /g, "+");
   const supported = weightsOf(family);
-  const ws = weights.filter((w) => supported.includes(w));
-  if (supported.length <= 1 || ws.length === 0 || (ws.length === 1 && ws[0] === 400)) return `family=${name}`;
+  let ws = weights.filter((w) => supported.includes(w));
+  if (ws.length === 0) ws = supported.includes(400) ? [400] : supported;
+  if (ws.length === 1 && ws[0] === 400) return `family=${name}`;
   return `family=${name}:wght@${ws.join(";")}`;
 }
