@@ -67,14 +67,26 @@ describe("familyParam", () => {
     assert.equal(familyParam("Source Serif 4", [400, 600]), "family=Source+Serif+4:wght@400;600");
   });
 
-  test("omits the axis for a lone 400 or a single-weight family", () => {
+  test("omits the axis for a lone 400 or a single-weight 400 family", () => {
     assert.equal(familyParam("Inter", [400]), "family=Inter");
     assert.equal(familyParam("Abril Fatface", [400]), "family=Abril+Fatface");
+  });
+
+  test("names the shipped weight when a family does not include 400", () => {
+    assert.deepEqual(weightsOf("Buda"), [300]);
+    assert.deepEqual(weightsOf("Coda Caption"), [800]);
+    assert.deepEqual(weightsOf("UnifrakturCook"), [700]);
+    assert.equal(familyParam("Buda", [300]), "family=Buda:wght@300");
+    assert.equal(familyParam("Coda Caption", [800]), "family=Coda+Caption:wght@800");
+    assert.equal(familyParam("UnifrakturCook", [700]), "family=UnifrakturCook:wght@700");
+    assert.equal(familyParam("Sunflower", [300, 700]), "family=Sunflower:wght@300;700");
   });
 
   test("drops weights the family does not ship", () => {
     assert.equal(familyParam("Abril Fatface", [400, 700]), "family=Abril+Fatface");
     assert.equal(familyParam("Inter", [450, 700]), "family=Inter:wght@700");
+    assert.equal(familyParam("Buda", [400, 700]), "family=Buda:wght@300");
+    assert.equal(familyParam("Sunflower", [400]), "family=Sunflower:wght@300;500;700");
   });
 });
 
@@ -103,6 +115,13 @@ describe("levelsToCss", () => {
     assert.ok(css.includes("letter-spacing: 0.12em;"));
     assert.ok(css.includes("text-transform: uppercase;"));
     assert.ok(css.includes('font-family: "Instrument Serif", serif;'));
+  });
+
+  test("requests the wght axis for a family that does not ship 400", () => {
+    const css = levelsToCss([
+      level({ family: "Buda", weight: 300, fallback: "sans-serif" }),
+    ]);
+    assert.ok(css.startsWith('@import url("https://fonts.googleapis.com/css2?family=Buda:wght@300&display=swap");'));
   });
 
   test("writes negative tracking in em and leaves out uppercase when it is off", () => {
